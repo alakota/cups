@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Starbucks You Are Here Mug Ranking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      max-width: 1100px;
+      margin-inline: auto;
+      background: #f3f4f6;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+      color: #4b5563;
+    }
+
+    .app-shell {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e5e7eb;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .matchup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .vs-label {
+      text-align: center;
+      font-weight: 600;
+      color: #6b7280;
+      font-size: 0.9rem;
+      align-self: center;
+    }
+
+    .mug-card {
+      border-radius: 0.75rem;
+      padding: 1rem;
+      border: 1px solid #e5e7eb;
+      background: linear-gradient(135deg, #ffffff, #f9fafb);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+    }
+
+    .mug-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .mug-meta {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+    }
+
+    .mug-img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      background: #e5e7eb;
+      margin-bottom: 0.5rem;
+    }
+
+    .mug-stats {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 0.75rem;
+    }
+
+    .mug-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    button {
+      cursor: pointer;
+      border-radius: 999px;
+      border: none;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background 0.08s ease-out;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: #0f766e;
+      color: #ecfdf5;
+    }
+
+    .btn-primary-outline {
+      background: #ecfdf5;
+      color: #064e3b;
+      border: 1px solid #a7f3d0;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .toolbar span {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-right: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #0f766e;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.45rem 0.4rem;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6b7280;
+      background: #f9fafb;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fafb;
+    }
+
+    .align-right {
+      text-align: right;
+    }
+
+    .editable {
+      background: #fefce8;
+      cursor: text;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.35rem;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    .control-row label {
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    select, input[type="text"] {
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      min-width: 160px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+
+      .card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- NORMAL MODE -->
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1>Starbucks You Are Here - Mug Battle</h1>
+          <p class="sub">Pick winners in this or that style and let the mugs build their legacy.</p>
+        </div>
+        <div class="sub">
+          <span id="total-matches-label">Total matches: 0</span>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 0.75rem;">Current Matchup (Casual)</h2>
+      <div class="matchup-grid" id="matchup">
+        <!-- Left mug -->
+        <div class="mug-card" id="mug-left">
+          <div>
+            <div class="mug-name" id="mug-left-name">Mug A</div>
+            <div class="mug-meta" id="mug-left-meta"></div>
+            <img id="mug-left-img" class="mug-img" src="" alt="" />
+            <div class="mug-stats" id="mug-left-stats"></div>
+          </div>
+          <div class="mug-actions">
+            <button class="btn-primary" id="mug-left-win-btn">This wins</button>
+          </div>
+        </div>
+
+        <div class="vs-label">vs</div>
+
+        <!-- Right mug -->
+        <div class="mug-card" id="mug-right">
+          <div>
+            <div class="mug-name" id="mug-right-name">Mug B</div>
+            <div class="mug-meta" id="mug-right-meta"></div>
+            <img id="mug-right-img" class="mug-img" src="" alt="" />
+            <div class="mug-stats" id="mug-right-stats"></div>
+          </div>
+          <div class="mug-actions">
+            <button class="btn-primary-outline" id="mug-right-win-btn">That wins</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span><span class="dot"></span> Random mugs from your current collection.</span>
+        <button class="btn-secondary" id="random-matchup-btn">New random matchup</button>
+        <button class="btn-secondary" id="undo-btn">Undo last result</button>
+      </div>
+    </div>
+
+    <!-- MANUAL MATCHUP -->
+    <div class="card">
+      <h2>Manual Matchup</h2>
+      <p>Select two mugs if you want to control the battle instead of random picks.</p>
+
+      <div class="control-row">
+        <label for="manual-a">Left mug:</label>
+        <select id="manual-a"></select>
+
+        <label for="manual-b">Right mug:</label>
+        <select id="manual-b"></select>
+
+        <button class="btn-secondary" id="use-manual-pair-btn">Use this pair</button>
+      </div>
+    </div>
+
+    <!-- SCOREBOARD -->
+    <div class="card">
+      <h2>Scoreboard</h2>
+      <p>Scores are stored in your browser, so you will not lose data when you close this page.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Mug</th>
+            <th class="align-right">Wins</th>
+            <th class="align-right">Matches</th>
+            <th class="align-right">Win rate</th>
+          </tr>
+        </thead>
+        <tbody id="scoreboard-body">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+      <p class="hint">
+        You can edit <strong>wins</strong> and <strong>matches</strong> directly in the table.  
+        After editing, click “Save manual edits” below.
+      </p>
+      <div class="toolbar">
+        <button class="btn-secondary" id="save-edits-btn">Save manual edits</button>
+        <button class="btn-danger" id="reset-data-btn">Reset all data</button>
+      </div>
+    </div>
+
+    <!-- TOURNAMENT MODE -->
+    <div class="card">
+      <h2>Knockout Tournament</h2>
+      <p>Run a knockout bracket to find the ultimate You Are Here champion.</p>
+
+      <div class="control-row">
+        <label for="tournament-size">Bracket size:</label>
+        <select id="tournament-size">
+          <option value="4">Top 4</option>
+          <option value="8" selected>Top 8</option>
+          <option value="16">Top 16</option>
+          <option value="32">Top 32</option>
+        </select>
+
+        <button class="btn-primary" id="tournament-start-btn">Start tournament</button>
+        <button class="btn-secondary" id="tournament-reset-btn">Reset tournament</button>
+      </div>
+
+      <p class="hint" id="tournament-status">No active tournament.</p>
+
+      <div class="matchup-grid" id="tournament-matchup" style="margin-top: 0.75rem; display: none;">
+        <!-- Left tournament mug -->
+        <div class="mug-card">
+          <div>
+            <div class="mug-name" id="tournament-left-name">Mug A</div>
+            <div class="mug-meta" id="tournament-left-meta"></div>
+            <img id="tournament-left-img" class="mug-img" src="" alt="" />
+            <div class="mug-stats" id="tournament-left-stats"></div>
+          </div>
+          <div class="mug-actions">
+            <button class="btn-primary" id="tournament-left-win-btn">This wins (tournament)</button>
+          </div>
+        </div>
+
+        <div class="vs-label">vs</div>
+
+        <!-- Right tournament mug -->
+        <div class="mug-card">
+          <div>
+            <div class="mug-name" id="tournament-right-name">Mug B</div>
+            <div class="mug-meta" id="tournament-right-meta"></div>
+            <img id="tournament-right-img" class="mug-img" src="" alt="" />
+            <div class="mug-stats" id="tournament-right-stats"></div>
+          </div>
+          <div class="mug-actions">
+            <button class="btn-primary-outline" id="tournament-right-win-btn">That wins (tournament)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span id="tournament-progress-label"></span>
+      </div>
+
+      <h3 style="margin-top: 1rem;">Tournament Match Log</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Round</th>
+            <th>Match</th>
+            <th>Mug A</th>
+            <th>Mug B</th>
+            <th>Winner</th>
+          </tr>
+        </thead>
+        <tbody id="tournament-log-body">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MANAGE MUGS -->
+    <div class="card">
+      <h2>Manage Mugs</h2>
+      <p>Add new mugs to your collection.</p>
+      <div class="control-row">
+        <input type="text" id="new-mug-name" placeholder="New mug name (for example: Rome)" />
+        <input type="text" id="new-mug-img" placeholder="Image URL (optional)" />
+        <button class="btn-primary" id="add-mug-btn">Add mug</button>
+      </div>
+      <p class="hint">Existing mugs already have images set from your list.</p>
+    </div>
+  </div>
+
+  <script>
+    // Image URLs for each mug
+    const mugImageMap = {
+      "United Arab Emirates": "https://starbucks-mugs.com/wp-content/uploads/2020/02/yaho_uae-1-407x308.jpg",
+      "Frankfurt": "https://starbucks-mugs.com/wp-content/uploads/2016/09/yah_frankfurt-407x324.jpg",
+      "Dubai": "https://starbucks-mugs.com/wp-content/uploads/2016/09/yah_dubai-407x309.jpg",
+      "Abu Dhabi": "https://u-mercari-images.mercdn.net/photos/m15389436622_1.jpg",
+      "Berlin": "https://starbucks-mugs.com/wp-content/uploads/2016/11/yaho_berlin-407x308.jpg",
+      "Mecca": "https://starbucks-mugs.com/wp-content/uploads/2024/05/yah_mecca_main.jpg",
+      "Al Madinah": "https://starbucks-mugs.com/wp-content/uploads/2025/02/yah_al_madinah_main.jpg",
+      "Al-Madinah": "https://starbucks-mugs.com/wp-content/uploads/2025/02/yah_al_madinah_main.jpg", // old name safety
+      "Oktoberfest": "https://starbucks-mugs.com/wp-content/uploads/2019/08/yah_oktoberfest_v1_main.jpg",
+      "Paris": "https://starbucks-mugs.com/wp-content/uploads/2016/11/yah_paris.jpg",
+      "Bordeaux": "https://starbucks-mugs.com/wp-content/uploads/2019/06/yah_bordeaux-407x372.jpg",
+      "London": "https://starbucks-mugs.com/wp-content/uploads/2016/09/yah_london-407x300.jpg",
+      "Cambridge": "https://starbucks-mugs.com/wp-content/uploads/2023/01/yah_cambridge_uk_1.jpg",
+      "Oxford": "https://starbucks-mugs.com/wp-content/uploads/2017/05/yah_oxford-407x292.jpg",
+      "Bilbao": "https://starbucks-mugs.com/wp-content/uploads/2019/06/yah_bilbao_2_sides.jpg",
+      "Barcelona": "https://starbucks-mugs.com/wp-content/uploads/2016/09/yah_barcelona.jpg",
+      "Istanbul": "https://starbucks-mugs.com/wp-content/uploads/2016/08/yah_istanbul.jpg",
+      "Izmir": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT605czyqk02ocfL2Div27egTIUhas9KPBiNw&s",
+      "Kapadokya": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA5UMTsCL0TAdHqm3wDtUoK6cZeibH6R82iQ&s",
+      "Prague": "https://starbucks-mugs.com/wp-content/uploads/2018/01/yah_prague_v2_1.jpg",
+      "Jordan": "https://starbucks-mugs.com/wp-content/uploads/2018/09/yah_jordan.jpg",
+      "Copenhagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO_wgPHCodjHWmpVoxVbLn0krmmKUdB9kXow&s",
+      "Lisboa": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIZLnzI6SO263yNJCOhrAC_xwfarW7aBoBqw&s",
+      "Porto": "https://m.media-amazon.com/images/I/51vxNzSLWRL._AC_UF350,350_QL80_.jpg",
+      "Ireland": "https://m.media-amazon.com/images/I/710yYjwFhhL.jpg",
+      "Dublin": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaQ9BCrsZNvHTAd317-_uQfQQqPyR2mmLgYw&s",
+      "Scotland": "https://starbucks-mugs.com/wp-content/uploads/2019/07/yaho_scotland-407x308.jpg",
+      "Edinburgh": "https://m.media-amazon.com/images/I/81pFl5II-1L._AC_UF894,1000_QL80_.jpg",
+      "Glasgow": "https://starbucks-mugs.com/wp-content/uploads/2017/09/yah_glasgow.jpg",
+      "Vienna": "https://starbucks-mugs.com/wp-content/uploads/2016/09/yah_vienna-407x309.jpg",
+      "Belfast": "https://m.media-amazon.com/images/I/7165MbRN7yL._AC_UF894,1000_QL80_.jpg",
+      "Malta": "https://starbucks-mugs.com/wp-content/uploads/2019/11/yaho_malta.jpg",
+      "Budapest": "https://starbucks-mugs.com/wp-content/uploads/2018/01/yah_budapest_2.jpg"
+    };
+
+    // Initial mug names
+    const defaultMugs = [
+      "United Arab Emirates",
+      "Frankfurt",
+      "Dubai",
+      "Abu Dhabi",
+      "Berlin",
+      "Mecca",
+      "Al Madinah",
+      "Oktoberfest",
+      "Paris",
+      "Bordeaux",
+      "London",
+      "Cambridge",
+      "Oxford",
+      "Bilbao",
+      "Barcelona",
+      "Istanbul",
+      "Izmir",
+      "Kapadokya",
+      "Prague",
+      "Jordan",
+      "Copenhagen",
+      "Lisboa",
+      "Porto",
+      "Ireland",
+      "Dublin",
+      "Scotland",
+      "Edinburgh",
+      "Glasgow",
+      "Vienna",
+      "Belfast",
+      "Malta",
+      "Budapest"
+    ];
+
+    const STORAGE_KEY = "mugDataV1";
+
+    let mugs = [];
+    let historyStack = [];
+    let currentPair = null; // { leftIndex, rightIndex }
+
+    // Tournament state
+    let tournament = {
+      active: false,
+      size: 0,
+      allParticipants: [],    // array of mug ids
+      currentParticipants: [], // mug ids in current round
+      nextParticipants: [],
+      currentRound: 0,
+      totalRounds: 0,
+      pairIndex: 0,
+      roundPairs: [],         // [ [idA, idB], ... ]
+      log: []                 // {round, matchNumber, mugAId, mugBId, winnerId}
+    };
+
+    // Helpers for storage
+    function loadData() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        try {
+          mugs = JSON.parse(stored);
+        } catch (e) {
+          console.error("Failed to parse mug data, resetting.", e);
+          initDefaultMugs();
+        }
+      } else {
+        initDefaultMugs();
+      }
+
+      // Migration: ensure ids and imageUrl exist
+      let maxId = 0;
+      mugs.forEach((m, idx) => {
+        if (typeof m.id !== "number") {
+          m.id = idx + 1;
+        }
+        maxId = Math.max(maxId, m.id);
+        if (!m.imageUrl && mugImageMap[m.name]) {
+          m.imageUrl = mugImageMap[m.name];
+        }
+      });
+
+      // If saved list is empty for some reason, re-init
+      if (mugs.length === 0) {
+        initDefaultMugs();
+      }
+
+      saveData(); // persist any migration changes
+    }
+
+    function initDefaultMugs() {
+      mugs = defaultMugs.map((name, index) => ({
+        id: index + 1,
+        name,
+        wins: 0,
+        matches: 0,
+        imageUrl: mugImageMap[name] || ""
+      }));
+      saveData();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(mugs));
+      updateTotalMatchesLabel();
+    }
+
+    function totalMatches() {
+      return mugs.reduce((sum, m) => sum + m.matches, 0) / 2 || 0;
+    }
+
+    function updateTotalMatchesLabel() {
+      const label = document.getElementById("total-matches-label");
+      label.textContent = "Total matches: " + Math.round(totalMatches());
+    }
+
+    // Utility: get mug by id
+    function getMugById(id) {
+      return mugs.find(m => m.id === id);
+    }
+
+    // ---------- CASUAL MATCHUP LOGIC ----------
+
+    function pickRandomPair() {
+      if (mugs.length < 2) {
+        alert("You need at least two mugs.");
+        return;
+      }
+
+      let leftIndex = 0;
+      let rightIndex = 0;
+      const attemptsLimit = 25;
+      let attempts = 0;
+
+      do {
+        leftIndex = Math.floor(Math.random() * mugs.length);
+        rightIndex = Math.floor(Math.random() * mugs.length);
+        attempts++;
+      } while (
+        (leftIndex === rightIndex ||
+          (currentPair &&
+            ((leftIndex === currentPair.leftIndex && rightIndex === currentPair.rightIndex) ||
+             (leftIndex === currentPair.rightIndex && rightIndex === currentPair.leftIndex)))) &&
+        attempts < attemptsLimit
+      );
+
+      currentPair = { leftIndex, rightIndex };
+      renderCurrentPair();
+    }
+
+    function renderMugInCard(mug, nameId, metaId, imgId, statsId) {
+      const nameEl = document.getElementById(nameId);
+      const metaEl = document.getElementById(metaId);
+      const imgEl = document.getElementById(imgId);
+      const statsEl = document.getElementById(statsId);
+
+      nameEl.textContent = mug.name;
+      metaEl.textContent = "ID " + mug.id;
+      if (imgEl) {
+        if (mug.imageUrl) {
+          imgEl.src = mug.imageUrl;
+          imgEl.alt = mug.name + " mug";
+          imgEl.style.display = "block";
+        } else {
+          imgEl.src = "";
+          imgEl.alt = "";
+          imgEl.style.display = "none";
+        }
+      }
+      statsEl.textContent = formatMugStats(mug);
+    }
+
+    function renderCurrentPair() {
+      if (!currentPair) return;
+
+      const leftMug = mugs[currentPair.leftIndex];
+      const rightMug = mugs[currentPair.rightIndex];
+
+      renderMugInCard(leftMug, "mug-left-name", "mug-left-meta", "mug-left-img", "mug-left-stats");
+      renderMugInCard(rightMug, "mug-right-name", "mug-right-meta", "mug-right-img", "mug-right-stats");
+    }
+
+    function formatMugStats(mug) {
+      const rate = mug.matches > 0 ? (mug.wins / mug.matches) * 100 : 0;
+      return "Wins: " + mug.wins + " / Matches: " + mug.matches + " (" + rate.toFixed(1) + "%)";
+    }
+
+    function recordResult(winnerSide) {
+      if (!currentPair) return;
+
+      const winnerIndex = winnerSide === "left" ? currentPair.leftIndex : currentPair.rightIndex;
+      const loserIndex = winnerSide === "left" ? currentPair.rightIndex : currentPair.leftIndex;
+
+      const winner = mugs[winnerIndex];
+      const loser = mugs[loserIndex];
+
+      winner.wins += 1;
+      winner.matches += 1;
+      loser.matches += 1;
+
+      historyStack.push({ winnerIndex, loserIndex });
+
+      saveData();
+      renderScoreboard();
+      renderCurrentPair();
+      pickRandomPair();
+    }
+
+    function undoLastResult() {
+      const last = historyStack.pop();
+      if (!last) {
+        alert("No history to undo.");
+        return;
+      }
+
+      const winner = mugs[last.winnerIndex];
+      const loser = mugs[last.loserIndex];
+
+      if (winner.wins > 0) winner.wins -= 1;
+      if (winner.matches > 0) winner.matches -= 1;
+      if (loser.matches > 0) loser.matches -= 1;
+
+      saveData();
+      renderScoreboard();
+      renderCurrentPair();
+    }
+
+    // ---------- SCOREBOARD ----------
+
+    function renderScoreboard() {
+      const tbody = document.getElementById("scoreboard-body");
+      tbody.innerHTML = "";
+
+      const sorted = [...mugs].sort((a, b) => {
+        const rateA = a.matches > 0 ? a.wins / a.matches : 0;
+        const rateB = b.matches > 0 ? b.wins / b.matches : 0;
+        if (rateB !== rateA) return rateB - rateA;
+        if (b.wins !== a.wins) return b.wins - a.wins;
+        return a.name.localeCompare(b.name);
+      });
+
+      sorted.forEach((mug, idx) => {
+        const rate = mug.matches > 0 ? (mug.wins / mug.matches) * 100 : 0;
+
+        const tr = document.createElement("tr");
+        tr.dataset.id = mug.id;
+
+        const rankTd = document.createElement("td");
+        rankTd.textContent = idx + 1;
+
+        const nameTd = document.createElement("td");
+        nameTd.textContent = mug.name;
+
+        const winsTd = document.createElement("td");
+        winsTd.textContent = mug.wins;
+        winsTd.classList.add("align-right", "editable", "cell-wins");
+        winsTd.title = "Double click to edit";
+
+        const matchesTd = document.createElement("td");
+        matchesTd.textContent = mug.matches;
+        matchesTd.classList.add("align-right", "editable", "cell-matches");
+        matchesTd.title = "Double click to edit";
+
+        const rateTd = document.createElement("td");
+        rateTd.textContent = rate.toFixed(1) + "%";
+        rateTd.classList.add("align-right");
+
+        tr.appendChild(rankTd);
+        tr.appendChild(nameTd);
+        tr.appendChild(winsTd);
+        tr.appendChild(matchesTd);
+        tr.appendChild(rateTd);
+
+        tbody.appendChild(tr);
+      });
+
+      updateTotalMatchesLabel();
+    }
+
+    // Allow inline editing via contentEditable on double click
+    document.addEventListener("dblclick", function (e) {
+      if (e.target.classList.contains("editable")) {
+        e.target.contentEditable = "true";
+        e.target.focus();
+      }
+    });
+
+    function saveManualEdits() {
+      const rows = document.querySelectorAll("#scoreboard-body tr");
+      rows.forEach(row => {
+        const id = Number(row.dataset.id);
+        const mug = mugs.find(m => m.id === id);
+        if (!mug) return;
+
+        const winsCell = row.querySelector(".cell-wins");
+        const matchesCell = row.querySelector(".cell-matches");
+
+        const winsValue = parseInt(winsCell.textContent.trim(), 10);
+        const matchesValue = parseInt(matchesCell.textContent.trim(), 10);
+
+        if (!isNaN(winsValue) && winsValue >= 0) {
+          mug.wins = winsValue;
+        }
+        if (!isNaN(matchesValue) && matchesValue >= 0) {
+          mug.matches = matchesValue;
+        }
+
+        if (mug.matches < mug.wins) {
+          mug.matches = mug.wins;
+        }
+      });
+
+      saveData();
+      renderScoreboard();
+      renderCurrentPair();
+      alert("Manual edits saved.");
+    }
+
+    // ---------- MANUAL MATCHUP ----------
+
+    function renderManualSelects() {
+      const selectA = document.getElementById("manual-a");
+      const selectB = document.getElementById("manual-b");
+
+      selectA.innerHTML = "";
+      selectB.innerHTML = "";
+
+      mugs.forEach(mug => {
+        const optA = document.createElement("option");
+        optA.value = mug.id;
+        optA.textContent = mug.name;
+        selectA.appendChild(optA);
+
+        const optB = document.createElement("option");
+        optB.value = mug.id;
+        optB.textContent = mug.name;
+        selectB.appendChild(optB);
+      });
+
+      if (mugs.length >= 2) {
+        selectA.selectedIndex = 0;
+        selectB.selectedIndex = 1;
+      }
+    }
+
+    function useManualPair() {
+      const selectA = document.getElementById("manual-a");
+      const selectB = document.getElementById("manual-b");
+
+      const idA = Number(selectA.value);
+      const idB = Number(selectB.value);
+
+      if (idA === idB) {
+        alert("Please pick two different mugs.");
+        return;
+      }
+
+      const idxA = mugs.findIndex(m => m.id === idA);
+      const idxB = mugs.findIndex(m => m.id === idB);
+
+      if (idxA === -1 || idxB === -1) return;
+
+      currentPair = { leftIndex: idxA, rightIndex: idxB };
+      renderCurrentPair();
+    }
+
+    // ---------- MANAGE MUGS ----------
+
+    function addMug() {
+      const inputName = document.getElementById("new-mug-name");
+      const inputImg = document.getElementById("new-mug-img");
+      const name = inputName.value.trim();
+      const img = inputImg.value.trim();
+
+      if (!name) {
+        alert("Please enter a mug name.");
+        return;
+      }
+
+      const exists = mugs.some(m => m.name.toLowerCase() === name.toLowerCase());
+      if (exists) {
+        alert("That mug already exists in your list.");
+        return;
+      }
+
+      const maxId = mugs.reduce((max, m) => Math.max(max, m.id), 0);
+      mugs.push({
+        id: maxId + 1,
+        name,
+        wins: 0,
+        matches: 0,
+        imageUrl: img || ""
+      });
+
+      inputName.value = "";
+      inputImg.value = "";
+      saveData();
+      renderScoreboard();
+      renderManualSelects();
+
+      if (!currentPair) {
+        pickRandomPair();
+      }
+    }
+
+    function resetData() {
+      if (!confirm("Reset all scores and return to the original list?")) return;
+      historyStack = [];
+      initDefaultMugs();
+      renderScoreboard();
+      renderManualSelects();
+      pickRandomPair();
+    }
+
+    // ---------- TOURNAMENT LOGIC ----------
+
+    function startTournament() {
+      const sizeSelect = document.getElementById("tournament-size");
+      const size = parseInt(sizeSelect.value, 10);
+
+      if (mugs.length < size) {
+        alert("You only have " + mugs.length + " mugs. You need at least " + size + " to run this bracket.");
+        return;
+      }
+
+      // Prepare participants: random unique mugs
+      const allIds = mugs.map(m => m.id);
+      shuffleArray(allIds);
+      const participants = allIds.slice(0, size);
+
+      const totalRounds = Math.log2(size);
+      if (!Number.isInteger(totalRounds)) {
+        alert("Bracket size must be a power of 2.");
+        return;
+      }
+
+      tournament = {
+        active: true,
+        size,
+        allParticipants: participants.slice(),
+        currentParticipants: participants.slice(),
+        nextParticipants: [],
+        currentRound: 1,
+        totalRounds,
+        pairIndex: 0,
+        roundPairs: createPairsFromParticipants(participants),
+        log: []
+      };
+
+      document.getElementById("tournament-log-body").innerHTML = "";
+      document.getElementById("tournament-matchup").style.display = "grid";
+
+      renderTournamentStatus();
+      renderTournamentPair();
+    }
+
+    function resetTournament() {
+      tournament.active = false;
+      tournament.size = 0;
+      tournament.allParticipants = [];
+      tournament.currentParticipants = [];
+      tournament.nextParticipants = [];
+      tournament.currentRound = 0;
+      tournament.totalRounds = 0;
+      tournament.pairIndex = 0;
+      tournament.roundPairs = [];
+      tournament.log = [];
+
+      document.getElementById("tournament-status").textContent = "No active tournament.";
+      document.getElementById("tournament-progress-label").textContent = "";
+      document.getElementById("tournament-log-body").innerHTML = "";
+      document.getElementById("tournament-matchup").style.display = "none";
+    }
+
+    function createPairsFromParticipants(participants) {
+      const pairs = [];
+      for (let i = 0; i < participants.length; i += 2) {
+        pairs.push([participants[i], participants[i + 1]]);
+      }
+      return pairs;
+    }
+
+    function renderTournamentStatus() {
+      const status = document.getElementById("tournament-status");
+      const progress = document.getElementById("tournament-progress-label");
+
+      if (!tournament.active) {
+        status.textContent = "No active tournament.";
+        progress.textContent = "";
+        return;
+      }
+
+      const roundName = getRoundName(tournament.currentRound, tournament.totalRounds);
+      status.textContent = "Round: " + roundName + " (" + tournament.currentRound + " / " + tournament.totalRounds + ")";
+      const totalMatchesThisRound = tournament.roundPairs.length;
+      progress.textContent = "Match " + (tournament.pairIndex + 1) + " of " + totalMatchesThisRound;
+    }
+
+    function getRoundName(roundNumber, totalRounds) {
+      const distanceFromEnd = totalRounds - roundNumber;
+      if (distanceFromEnd === 0) return "Final";
+      if (distanceFromEnd === 1) return "Semi-finals";
+      if (distanceFromEnd === 2) return "Quarter-finals";
+      return "Round " + roundNumber;
+    }
+
+    function renderTournamentPair() {
+      if (!tournament.active) return;
+
+      const pair = tournament.roundPairs[tournament.pairIndex];
+      if (!pair) return;
+
+      const [idA, idB] = pair;
+      const mugA = getMugById(idA);
+      const mugB = getMugById(idB);
+
+      renderMugInCard(
+        mugA,
+        "tournament-left-name",
+        "tournament-left-meta",
+        "tournament-left-img",
+        "tournament-left-stats"
+      );
+      renderMugInCard(
+        mugB,
+        "tournament-right-name",
+        "tournament-right-meta",
+        "tournament-right-img",
+        "tournament-right-stats"
+      );
+
+      renderTournamentStatus();
+    }
+
+    function recordTournamentResult(winnerSide) {
+      if (!tournament.active) return;
+
+      const pair = tournament.roundPairs[tournament.pairIndex];
+      if (!pair) return;
+
+      const [idA, idB] = pair;
+      const winnerId = winnerSide === "left" ? idA : idB;
+      const loserId  = winnerSide === "left" ? idB : idA;
+
+      const winner = getMugById(winnerId);
+      const loser  = getMugById(loserId);
+
+      // Update global stats (same as casual mode)
+      if (winner && loser) {
+        winner.wins += 1;
+        winner.matches += 1;
+        loser.matches += 1;
+      }
+
+      // Log this match
+      const matchNumber = tournament.pairIndex + 1;
+      tournament.log.push({
+        round: tournament.currentRound,
+        matchNumber,
+        mugAId: idA,
+        mugBId: idB,
+        winnerId
+      });
+
+      appendTournamentLogRow(tournament.currentRound, matchNumber, idA, idB, winnerId);
+
+      // Winner goes to next round
+      tournament.nextParticipants.push(winnerId);
+
+      saveData();
+      renderScoreboard();
+
+      // Move to next match or next round
+      tournament.pairIndex++;
+
+      if (tournament.pairIndex >= tournament.roundPairs.length) {
+        // Round finished
+        if (tournament.nextParticipants.length === 1) {
+          // We have a champion
+          const champion = getMugById(tournament.nextParticipants[0]);
+          const status = document.getElementById("tournament-status");
+          const progress = document.getElementById("tournament-progress-label");
+          status.textContent = "Tournament finished! Champion: " + (champion ? champion.name : "Unknown");
+          progress.textContent = "";
+          tournament.active = false;
+          document.getElementById("tournament-matchup").style.display = "none";
+          return;
+        }
+
+        // Prepare next round
+        tournament.currentParticipants = tournament.nextParticipants.slice();
+        tournament.nextParticipants = [];
+        tournament.currentRound++;
+        tournament.pairIndex = 0;
+        tournament.roundPairs = createPairsFromParticipants(tournament.currentParticipants);
+      }
+
+      if (tournament.active) {
+        renderTournamentPair();
+      }
+    }
+
+    function appendTournamentLogRow(roundNumber, matchNumber, mugAId, mugBId, winnerId) {
+      const tbody = document.getElementById("tournament-log-body");
+      const tr = document.createElement("tr");
+
+      const roundName = getRoundName(roundNumber, tournament.totalRounds);
+      const roundTd = document.createElement("td");
+      roundTd.textContent = roundName;
+
+      const matchTd = document.createElement("td");
+      matchTd.textContent = matchNumber;
+
+      const mugA = getMugById(mugAId);
+      const mugB = getMugById(mugBId);
+      const winner = getMugById(winnerId);
+
+      const mugATd = document.createElement("td");
+      mugATd.textContent = mugA ? mugA.name : "Unknown";
+
+      const mugBTd = document.createElement("td");
+      mugBTd.textContent = mugB ? mugB.name : "Unknown";
+
+      const winnerTd = document.createElement("td");
+      winnerTd.textContent = winner ? winner.name : "Unknown";
+
+      tr.appendChild(roundTd);
+      tr.appendChild(matchTd);
+      tr.appendChild(mugATd);
+      tr.appendChild(mugBTd);
+      tr.appendChild(winnerTd);
+
+      tbody.appendChild(tr);
+    }
+
+    // Fisher-Yates shuffle
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    // ---------- EVENT WIRING & INIT ----------
+
+    function setupEvents() {
+      // Casual mode
+      document.getElementById("mug-left-win-btn")
+        .addEventListener("click", () => recordResult("left"));
+      document.getElementById("mug-right-win-btn")
+        .addEventListener("click", () => recordResult("right"));
+
+      document.getElementById("random-matchup-btn")
+        .addEventListener("click", pickRandomPair);
+
+      document.getElementById("undo-btn")
+        .addEventListener("click", undoLastResult);
+
+      document.getElementById("save-edits-btn")
+        .addEventListener("click", saveManualEdits);
+
+      // Manual matchup
+      document.getElementById("use-manual-pair-btn")
+        .addEventListener("click", useManualPair);
+
+      // Manage mugs
+      document.getElementById("add-mug-btn")
+        .addEventListener("click", addMug);
+
+      document.getElementById("new-mug-name")
+        .addEventListener("keyup", (e) => {
+          if (e.key === "Enter") addMug();
+        });
+
+      document.getElementById("new-mug-img")
+        .addEventListener("keyup", (e) => {
+          if (e.key === "Enter") addMug();
+        });
+
+      document.getElementById("reset-data-btn")
+        .addEventListener("click", resetData);
+
+      // Tournament
+      document.getElementById("tournament-start-btn")
+        .addEventListener("click", startTournament);
+
+      document.getElementById("tournament-reset-btn")
+        .addEventListener("click", resetTournament);
+
+      document.getElementById("tournament-left-win-btn")
+        .addEventListener("click", () => recordTournamentResult("left"));
+
+      document.getElementById("tournament-right-win-btn")
+        .addEventListener("click", () => recordTournamentResult("right"));
+    }
+
+    function init() {
+      loadData();
+      setupEvents();
+      renderScoreboard();
+      renderManualSelects();
+      pickRandomPair();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
